@@ -1,0 +1,27 @@
+import java.util.*;
+public class FinalProject
+{
+    public static void main(String args[])
+    {
+        Scanner sc=new Scanner(System.in);
+        int tickets=0;
+        double total=0.0;
+        while(tickets<1000)
+        {
+            System.out.print("Enter any number of tickets to buy : ");
+            int buy=sc.nextInt();
+            tickets+=buy;
+            total+=buy*0.50;
+            System.out.println("Total tickets now : " +tickets);
+        }
+        if(tickets>=1000)    
+        {
+            System.out.println("Congrajulations!!! You won a free entry to the Taylor Swift Concert!");
+        }
+        else
+        {
+            System.out.println("Keep going! You need " + (1000 - tickets) + "more tickets.");
+        }
+        System.out.println("Total Cost = " +total);        
+    }
+}
