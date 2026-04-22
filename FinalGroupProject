@@ -1,27 +1,49 @@
-import java.util.*;
-public class FinalProject
-{
-    public static void main(String args[])
-    {
-        Scanner sc=new Scanner(System.in);
-        int tickets=0;
-        double total=0.0;
-        while(tickets<1000)
-        {
-            System.out.print("Enter any number of tickets to buy : ");
-            int buy=sc.nextInt();
-            tickets+=buy;
-            total+=buy*0.50;
-            System.out.println("Total tickets now : " +tickets);
+import java.util.Scanner;
+
+public class TicketRewards {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int totalTickets = 0;
+        final int GRAND_PRIZE_TICKETS = 100000;
+        final double TICKET_COST = 0.50;
+
+        String choice = "yes";
+
+        while (choice.equalsIgnoreCase("yes")) {
+
+            System.out.print("How many tickets would you like to purchase? ");
+            int tickets = sc.nextInt();
+
+            totalTickets += tickets;
+
+            double totalCost = totalTickets * TICKET_COST;
+            int rewards = totalTickets / 5000;
+            int ticketsNeeded = GRAND_PRIZE_TICKETS - totalTickets;
+
+            System.out.println("\n-------------------------------");
+            System.out.println("       PURCHASE SUMMARY       ");
+            System.out.println("-------------------------------");
+            System.out.println("Tickets purchased today: " + tickets);
+            System.out.println("Total tickets so far:    " + totalTickets);
+            System.out.println("Total cost so far:       $" + totalCost);
+            System.out.println("Rewards earned:          " + rewards);
+
+            if (ticketsNeeded > 0) {
+                System.out.println("Tickets until grand prize: " + ticketsNeeded);
+            } else {
+                System.out.println("🎉 Congratulations! You won the $100,000 grand prize! 🎉");
+            }
+
+            System.out.println("-------------------------------\n");
+
+            System.out.print("Would you like to purchase more tickets (yes/no)? ");
+            choice = sc.next();
+            System.out.println();
         }
-        if(tickets>=1000)    
-        {
-            System.out.println("Congrajulations!!! You won a free entry to the Taylor Swift Concert!");
-        }
-        else
-        {
-            System.out.println("Keep going! You need " + (1000 - tickets) + "more tickets.");
-        }
-        System.out.println("Total Cost = " +total);        
+
+        System.out.println("Thank you for using the Ticket Rewards System!");
     }
 }
