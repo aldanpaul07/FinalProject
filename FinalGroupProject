@@ -1,50 +1,91 @@
-import java.util.Scanner;
+import javax.swing.JOptionPane;
 
-public class TicketRewards {
+public class TicketRewardSystem {
+
+    // Ticket price
+    static final double TICKET_PRICE = 0.50;
+
+    // Prize names
+    static String[] prizeNames = {
+        "Smartwatch",   // 300
+        "Smartphone",   // 800
+        "PS5",          // 1000
+        "Laptop",       // 1500
+        "TV",           // 5000
+        "Gaming PC",    // 20000
+        "Motorcycle",   // 50000
+        "Car"           // 100000
+    };
+
+    // Ticket requirements (same order as prizeNames)
+    static int[] prizeTickets = {
+        300,
+        800,
+        1000,
+        1500,
+        5000,
+        20000,
+        50000,
+        100000
+    };
 
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter your name: ");
-        String name=sc.nextLine();
-        int totalTickets = 0;
-        final int GRAND_PRIZE_TICKETS = 100000;
-        final double TICKET_COST = 0.50;
+        // Show prize list on startup
+        showPrizeList();
 
-        String choice = "yes";
+        // Ask for buyer name
+        String name = JOptionPane.showInputDialog(null, "Enter buyer name:");
 
-        while (choice.equalsIgnoreCase("yes")) {
+        // Ask for ticket amount
+        int tickets = Integer.parseInt(
+                JOptionPane.showInputDialog(null, "Enter the number of tickets you need :")
+        );
 
-            System.out.print("How many tickets would you like to purchase? ");
-            int tickets = sc.nextInt();
+        // Calculate cost
+        double cost = tickets * TICKET_PRICE;
 
-            totalTickets += tickets;
+        // Determine ALL prizes earned
+        String earnedPrizes = getAllPrizes(tickets);
 
-            double totalCost = totalTickets * TICKET_COST;
-            int rewards = totalTickets / 5000;
-            int ticketsNeeded = GRAND_PRIZE_TICKETS - totalTickets;
+        // Show receipt
+        String message =
+                "===== PURCHASE RECEIPT =====\n" +
+                "Buyer Name: " + name + "\n" +
+                "Tickets Bought: " + tickets + "\n" +
+                "Total Cost: $" + cost + "\n" +
+                "Prizes Earned: " + earnedPrizes;
 
-            System.out.println("\n-------------------------------");
-            System.out.println("       PURCHASE SUMMARY       ");
-            System.out.println("-------------------------------");
-            System.out.println("Tickets purchased today: " + tickets);
-            System.out.println("Total tickets so far:    " + totalTickets);
-            System.out.println("Total cost so far:       $" + totalCost);
-            System.out.println("Rewards earned:          " + rewards);
+        JOptionPane.showMessageDialog(null, message);
+    }
 
-            if (ticketsNeeded > 0) {
-                System.out.println("Tickets until grand prize: " + ticketsNeeded);
-            } else {
-                System.out.println("🎉 Congratulations! You won the $100,000 grand prize! 🎉");
-            }
+    // Show prize list at program start
+    public static void showPrizeList() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("===== AVAILABLE PRIZES =====\n");
 
-            System.out.println("-------------------------------\n");
-
-            System.out.print("Would you like to purchase more tickets (yes/no)? ");
-            choice = sc.next();
-            System.out.println();
+        for (int i = 0; i < prizeNames.length; i++) {
+            sb.append(prizeNames[i])
+              .append(" - Requires ")
+              .append(prizeTickets[i])
+              .append(" tickets\n");
         }
 
-        System.out.println("Thank you for using the Ticket Rewards System!");
+        JOptionPane.showMessageDialog(null, sb.toString());
+    }
+
+    // Determine ALL prizes based on ticket amount
+    public static String getAllPrizes(int tickets) {
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < prizeNames.length; i++) {
+            if (tickets >= prizeTickets[i]) {
+                sb.append(prizeNames[i]).append(", ");
+            }
+        }
+
+        if (sb.length() == 0) return "No Prize";
+
+        return sb.substring(0, sb.length() - 2); // remove last comma
     }
 }
